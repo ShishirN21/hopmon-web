@@ -1,0 +1,349 @@
+{
+  "WAVE_232": "wav/232.wav",
+  "WAVE_233": "wav/233.wav",
+  "WAVE_234": "wav/234.wav",
+  "WAVE_235": "wav/235.wav",
+  "WAVE_236": "wav/236.wav",
+  "WAVE_237": "wav/237.wav",
+  "WAVE_238": "wav/238.wav",
+  "WAVE_239": "wav/239.wav",
+  "WAVE_240": "wav/240.wav",
+  "WAVE_241": "wav/241.wav",
+  "WAVE_243": "wav/243.wav",
+  "WAVE_244": "wav/244.wav",
+  "WAVE_245": "wav/245.wav",
+  "WAVE_254": "wav/254.wav",
+  "WAVE_255": "wav/255.wav",
+  "WAVE_317": "wav/317.wav",
+  "WAVE_318": "wav/318.wav",
+  "WAVE_319": "wav/319.wav",
+  "BMP_156": {
+    "file": "bmp/156.bmp",
+    "w": 256,
+    "h": 256,
+    "bpp": 24
+  },
+  "BMP_160": {
+    "file": "bmp/160.bmp",
+    "w": 128,
+    "h": 128,
+    "bpp": 8
+  },
+  "BMP_161": {
+    "file": "bmp/161.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_162": {
+    "file": "bmp/162.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_163": {
+    "file": "bmp/163.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_169": {
+    "file": "bmp/169.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_170": {
+    "file": "bmp/170.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_182": {
+    "file": "bmp/182.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_183": {
+    "file": "bmp/183.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_185": {
+    "file": "bmp/185.bmp",
+    "w": 102,
+    "h": 33,
+    "bpp": 8
+  },
+  "BMP_186": {
+    "file": "bmp/186.bmp",
+    "w": 63,
+    "h": 300,
+    "bpp": 8
+  },
+  "BMP_187": {
+    "file": "bmp/187.bmp",
+    "w": 42,
+    "h": 220,
+    "bpp": 4
+  },
+  "BMP_188": {
+    "file": "bmp/188.bmp",
+    "w": 174,
+    "h": 33,
+    "bpp": 8
+  },
+  "BMP_189": {
+    "file": "bmp/189.bmp",
+    "w": 130,
+    "h": 56,
+    "bpp": 8
+  },
+  "BMP_191": {
+    "file": "bmp/191.bmp",
+    "w": 38,
+    "h": 22,
+    "bpp": 4
+  },
+  "BMP_192": {
+    "file": "bmp/192.bmp",
+    "w": 39,
+    "h": 44,
+    "bpp": 4
+  },
+  "BMP_193": {
+    "file": "bmp/193.bmp",
+    "w": 64,
+    "h": 64,
+    "bpp": 8
+  },
+  "BMP_194": {
+    "file": "bmp/194.bmp",
+    "w": 320,
+    "h": 480,
+    "bpp": 8
+  },
+  "BMP_195": {
+    "file": "bmp/195.bmp",
+    "w": 320,
+    "h": 480,
+    "bpp": 8
+  },
+  "BMP_200": {
+    "file": "bmp/200.bmp",
+    "w": 73,
+    "h": 64,
+    "bpp": 8
+  },
+  "BMP_201": {
+    "file": "bmp/201.bmp",
+    "w": 57,
+    "h": 64,
+    "bpp": 8
+  },
+  "BMP_202": {
+    "file": "bmp/202.bmp",
+    "w": 113,
+    "h": 64,
+    "bpp": 8
+  },
+  "BMP_204": {
+    "file": "bmp/204.bmp",
+    "w": 166,
+    "h": 64,
+    "bpp": 8
+  },
+  "BMP_205": {
+    "file": "bmp/205.bmp",
+    "w": 83,
+    "h": 64,
+    "bpp": 8
+  },
+  "BMP_206": {
+    "file": "bmp/206.bmp",
+    "w": 34,
+    "h": 56,
+    "bpp": 8
+  },
+  "BMP_207": {
+    "file": "bmp/207.bmp",
+    "w": 34,
+    "h": 56,
+    "bpp": 8
+  },
+  "BMP_208": {
+    "file": "bmp/208.bmp",
+    "w": 34,
+    "h": 56,
+    "bpp": 8
+  },
+  "BMP_209": {
+    "file": "bmp/209.bmp",
+    "w": 34,
+    "h": 56,
+    "bpp": 8
+  },
+  "BMP_219": {
+    "file": "bmp/219.bmp",
+    "w": 555,
+    "h": 100,
+    "bpp": 8
+  },
+  "BMP_220": {
+    "file": "bmp/220.bmp",
+    "w": 32,
+    "h": 32,
+    "bpp": 8
+  },
+  "BMP_246": {
+    "file": "bmp/246.bmp",
+    "w": 236,
+    "h": 94,
+    "bpp": 8
+  },
+  "BMP_247": {
+    "file": "bmp/247.bmp",
+    "w": 125,
+    "h": 14,
+    "bpp": 8
+  },
+  "BMP_248": {
+    "file": "bmp/248.bmp",
+    "w": 312,
+    "h": 24,
+    "bpp": 8
+  },
+  "BMP_251": {
+    "file": "bmp/251.bmp",
+    "w": 256,
+    "h": 256,
+    "bpp": 24
+  },
+  "BMP_252": {
+    "file": "bmp/252.bmp",
+    "w": 256,
+    "h": 256,
+    "bpp": 24
+  },
+  "BMP_316": {
+    "file": "bmp/316.bmp",
+    "w": 420,
+    "h": 200,
+    "bpp": 8
+  },
+  "BMP_320": {
+    "file": "bmp/320.bmp",
+    "w": 40,
+    "h": 72,
+    "bpp": 8
+  },
+  "BMP_321": {
+    "file": "bmp/321.bmp",
+    "w": 600,
+    "h": 134,
+    "bpp": 8
+  },
+  "BMP_322": {
+    "file": "bmp/322.bmp",
+    "w": 314,
+    "h": 237,
+    "bpp": 8
+  },
+  "BMP_323": {
+    "file": "bmp/323.bmp",
+    "w": 314,
+    "h": 237,
+    "bpp": 8
+  },
+  "BMP_324": {
+    "file": "bmp/324.bmp",
+    "w": 555,
+    "h": 82,
+    "bpp": 8
+  },
+  "BMP_325": {
+    "file": "bmp/325.bmp",
+    "w": 126,
+    "h": 203,
+    "bpp": 8
+  },
+  "BMP_332": {
+    "file": "bmp/332.bmp",
+    "w": 64,
+    "h": 64,
+    "bpp": 8
+  },
+  "X_148": "x/148.x",
+  "X_149": "x/149.x",
+  "X_150": "x/150.x",
+  "X_157": "x/157.x",
+  "X_164": "x/164.x",
+  "X_165": "x/165.x",
+  "X_166": "x/166.x",
+  "X_167": "x/167.x",
+  "X_168": "x/168.x",
+  "X_171": "x/171.x",
+  "X_172": "x/172.x",
+  "X_173": "x/173.x",
+  "X_174": "x/174.x",
+  "X_175": "x/175.x",
+  "X_176": "x/176.x",
+  "X_177": "x/177.x",
+  "X_178": "x/178.x",
+  "X_179": "x/179.x",
+  "X_180": "x/180.x",
+  "X_199": "x/199.x",
+  "X_210": "x/210.x",
+  "X_212": "x/212.x",
+  "MAP_265": "map/265.txt",
+  "MAP_266": "map/266.txt",
+  "MAP_267": "map/267.txt",
+  "MAP_268": "map/268.txt",
+  "MAP_269": "map/269.txt",
+  "MAP_270": "map/270.txt",
+  "MAP_276": "map/276.txt",
+  "MAP_277": "map/277.txt",
+  "MAP_278": "map/278.txt",
+  "MAP_279": "map/279.txt",
+  "MAP_280": "map/280.txt",
+  "MAP_281": "map/281.txt",
+  "MAP_282": "map/282.txt",
+  "MAP_283": "map/283.txt",
+  "MAP_284": "map/284.txt",
+  "MAP_285": "map/285.txt",
+  "MAP_286": "map/286.txt",
+  "MAP_287": "map/287.txt",
+  "MAP_288": "map/288.txt",
+  "MAP_289": "map/289.txt",
+  "MAP_290": "map/290.txt",
+  "MAP_291": "map/291.txt",
+  "MAP_292": "map/292.txt",
+  "MAP_293": "map/293.txt",
+  "MAP_294": "map/294.txt",
+  "MAP_295": "map/295.txt",
+  "MAP_296": "map/296.txt",
+  "MAP_297": "map/297.txt",
+  "MAP_298": "map/298.txt",
+  "MAP_299": "map/299.txt",
+  "MAP_300": "map/300.txt",
+  "MAP_301": "map/301.txt",
+  "MAP_302": "map/302.txt",
+  "MAP_303": "map/303.txt",
+  "MAP_304": "map/304.txt",
+  "MAP_305": "map/305.txt",
+  "MAP_306": "map/306.txt",
+  "MAP_307": "map/307.txt",
+  "MAP_308": "map/308.txt",
+  "MAP_309": "map/309.txt",
+  "MAP_310": "map/310.txt",
+  "MAP_311": "map/311.txt",
+  "MAP_312": "map/312.txt",
+  "MAP_313": "map/313.txt",
+  "MAP_314": "map/314.txt",
+  "X_315": "x/315.x",
+  "X_329": "x/329.x",
+  "X_330": "x/330.x",
+  "X_331": "x/331.x"
+}

@@ -1,0 +1,24 @@
+EMCXX := emcc
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -s USE_SDL=2
+LDFLAGS := -s USE_SDL=2 \
+           -s MIN_WEBGL_VERSION=1 \
+           -s MAX_WEBGL_VERSION=2 \
+           -s FULL_ES2=1 \
+           -s ALLOW_MEMORY_GROWTH=1 \
+           -s INITIAL_MEMORY=67108864 \
+           -s EXPORTED_FUNCTIONS='["_main","_HopmonTogglePause","_HopmonVirtualKey","_HopmonReturnToTitle","_HopmonSetSfxVolume"]' \
+           -s EXPORTED_RUNTIME_METHODS='["HEAPU8"]' \
+           --preload-file assets@/assets
+
+SRCS := src/main.cpp src/assets.cpp src/audio.cpp src/input.cpp src/renderer.cpp src/save.cpp src/game_map.cpp src/game_entities.cpp src/game_screens.cpp
+OUT := ../hopmon.js
+
+.PHONY: all clean
+
+all: $(OUT)
+
+$(OUT): $(SRCS)
+	$(EMCXX) $(CXXFLAGS) $(SRCS) $(LDFLAGS) -o $(OUT)
+
+clean:
+	rm -f ../hopmon.js ../hopmon.wasm ../hopmon.data

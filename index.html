@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hopmon (Ver 2.0) — Play in Browser | By Saito Games</title>
+  <style>
+    :root {
+      --bg: #0f0b24;
+      --panel: #1a143b;
+      --panel-border: #382e6e;
+      --accent: #7aa2ff;
+      --accent-2: #ffcf5c;
+      --text: #eef0ff;
+      --muted: #aab0d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #21184d 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      gap: 14px;
+    }
+    header {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      color: var(--accent-2);
+    }
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      background: #2b225a;
+      color: var(--text);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #3a2e78;
+      border-color: var(--accent);
+    }
+    button.active {
+      background: #483891;
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 4 / 3;
+      background: #000;
+      border: 2px solid var(--panel-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+    canvas#canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      image-rendering: pixelated;
+    }
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 11, 36, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 5;
+      padding: 20px;
+      text-align: center;
+    }
+    #loading-overlay.hidden { display: none; }
+    .progress-bar {
+      width: 240px;
+      height: 10px;
+      background: #261e4f;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--panel-border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.12s;
+    }
+    .touch-controls {
+      width: 100%;
+      max-width: 800px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .touch-controls.visible { display: flex; }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(3, 42px);
+      gap: 4px;
+    }
+    .dpad button, .action-pads button {
+      padding: 0;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .action-pads {
+      display: grid;
+      grid-template-columns: repeat(2, 82px);
+      gap: 8px;
+    }
+    .action-pads button {
+      height: 48px;
+    }
+    .card {
+      width: 100%;
+      max-width: 800px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 6px 16px;
+    }
+    kbd {
+      background: #2b225a;
+      border: 1px solid #4c3f91;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent-2);
+    }
+    .credits-box {
+      border-left: 3px solid var(--accent-2);
+      padding-left: 12px;
+    }
+    .credits-box a {
+      color: var(--accent);
+    }
+    .disclaimer {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(255, 207, 92, 0.08);
+      border: 1px solid rgba(255, 207, 92, 0.28);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #f4e7ba;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>HOPMON (Ver 2.0)</h1>
+      <p>3D Arcade Action Game by <strong>Saito Games (James Saito)</strong> &bull; Freeware Browser Edition</p>
+    </div>
+    <div class="toolbar">
+      <button id="btn-pause" title="Pause / Resume (P)">Pause</button>
+      <button id="btn-music" title="Mute / Unmute MIDI Music">Music: On</button>
+      <button id="btn-sfx" title="Mute / Unmute Sound Effects">SFX: On</button>
+      <button id="btn-touch" title="Show/Hide On-Screen Controls">Touch Pad</button>
+      <button id="btn-fullscreen" title="Fullscreen (F11)">Fullscreen</button>
+    </div>
+  </header>
+
+  <div class="stage-wrap" id="stage-wrap">
+    <canvas id="canvas" width="640" height="480" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+    <div id="loading-overlay">
+      <div style="font-size:1.1rem;font-weight:700;color:#ffcf5c;">Loading Hopmon...</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div id="loading-status" style="font-size:0.85rem;color:#aab0d6;">Initializing WebAssembly &amp; assets</div>
+    </div>
+  </div>
+
+  <div class="touch-controls" id="touch-controls">
+    <div class="dpad">
+      <div></div>
+      <button data-sc="82">&#9650;</button>
+      <div></div>
+      <button data-sc="80">&#9664;</button>
+      <button data-sc="40">OK</button>
+      <button data-sc="79">&#9654;</button>
+      <div></div>
+      <button data-sc="81">&#9660;</button>
+      <div></div>
+    </div>
+    <div class="action-pads">
+      <button data-sc="29">Fire (Z)</button>
+      <button data-sc="27">Cam (X)</button>
+      <button data-sc="40">Enter</button>
+      <button data-sc="41">Esc</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="controls-grid">
+      <div><kbd>Arrow Keys</kbd> &mdash; Move Hopmon / Menu</div>
+      <div><kbd>Enter</kbd> &mdash; Confirm / Start</div>
+      <div><kbd>Shift</kbd> or <kbd>Z</kbd> &mdash; Fire</div>
+      <div><kbd>Ctrl</kbd> or <kbd>X</kbd> + Arrows &mdash; Move Camera</div>
+      <div><kbd>P</kbd> &mdash; Pause / Resume</div>
+      <div><kbd>Esc</kbd> &mdash; Back / Exit to Title</div>
+    </div>
+    <p style="margin:8px 0 0;font-size:0.82rem;color:var(--muted);">
+      Click inside the game window if keys aren't responding. Gamepad / controller is also supported. Level progress saves automatically in your browser.
+    </p>
+  </section>
+
+  <section class="card credits-box">
+    <h2>Original Credits &amp; Attribution</h2>
+    <div>
+      <strong>HOPMON Ver 2.0</strong> &mdash; Copyright &copy; 2001&ndash;2009 <strong>Saito Games</strong> (Freeware)<br />
+      <strong>Programming &amp; Graphics:</strong> James Saito<br />
+      <strong>Music:</strong> T. Kinoshita<br />
+      <strong>Sound Effects:</strong> Free sounds advocated by Gumina Takatsuki (鷹月ぐみな氏提唱のフリーサウンド)<br />
+      <strong>Original Manuals:</strong> <a href="Manual_E.htm" target="_blank" rel="noopener">English Manual</a> &bull; <a href="Manual_J.htm" target="_blank" rel="noopener">Japanese Manual</a> &bull; Original Site: <a href="http://www.saitogames.com/" target="_blank" rel="noopener">saitogames.com</a>
+    </div>
+    <div class="disclaimer">
+      <strong>Non-Ownership Disclaimer:</strong> I do <strong>not</strong> own Hopmon or any of its original code, 3D models, textures, levels, sounds, or music. All rights and credit belong strictly to the original creators, <strong>Saito Games (James Saito)</strong> and <strong>T. Kinoshita</strong>. This browser port is provided freely as a non-commercial preservation/playability wrapper of the original freeware release.
+    </div>
+  </section>
+
+  <script src="midi_player.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById('canvas');
+      const overlay = document.getElementById('loading-overlay');
+      const fill = document.getElementById('progress-fill');
+      const statusEl = document.getElementById('loading-status');
+      const btnPause = document.getElementById('btn-pause');
+      const btnMusic = document.getElementById('btn-music');
+      const btnSfx = document.getElementById('btn-sfx');
+      const btnTouch = document.getElementById('btn-touch');
+      const btnFs = document.getElementById('btn-fullscreen');
+      const touchControls = document.getElementById('touch-controls');
+
+      let musicMuted = false;
+      let sfxMuted = false;
+      let paused = false;
+
+      // Prevent browser scrolling while playing with arrow keys / space
+      window.addEventListener('keydown', function (e) {
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('pointerdown', () => canvas.focus());
+
+      if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+        touchControls.classList.add('visible');
+        btnTouch.classList.add('active');
+      }
+
+      btnTouch.addEventListener('click', () => {
+        touchControls.classList.toggle('visible');
+        btnTouch.classList.toggle('active');
+        canvas.focus();
+      });
+
+      btnPause.addEventListener('click', () => {
+        if (window.Module && Module._HopmonTogglePause) {
+          Module._HopmonTogglePause();
+          paused = !paused;
+          btnPause.textContent = paused ? 'Resume' : 'Pause';
+          btnPause.classList.toggle('active', paused);
+        }
+        canvas.focus();
+      });
+
+      btnMusic.addEventListener('click', () => {
+        musicMuted = !musicMuted;
+        if (window.HopmonMidi) window.HopmonMidi.setMuted(musicMuted);
+        btnMusic.textContent = musicMuted ? 'Music: Off' : 'Music: On';
+        btnMusic.classList.toggle('active', musicMuted);
+        canvas.focus();
+      });
+
+      btnSfx.addEventListener('click', () => {
+        sfxMuted = !sfxMuted;
+        if (window.Module && Module._HopmonSetSfxVolume) {
+          Module._HopmonSetSfxVolume(sfxMuted ? 0.0 : 1.0);
+        }
+        btnSfx.textContent = sfxMuted ? 'SFX: Off' : 'SFX: On';
+        btnSfx.classList.toggle('active', sfxMuted);
+        canvas.focus();
+      });
+
+      btnFs.addEventListener('click', () => {
+        const wrap = document.getElementById('stage-wrap');
+        if (!document.fullscreenElement) {
+          (wrap.requestFullscreen || canvas.requestFullscreen).call(wrap).catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+        canvas.focus();
+      });
+
+      // On-screen touch / mouse buttons mapped to SDL_Scancodes
+      touchControls.querySelectorAll('button[data-sc]').forEach((btn) => {
+        const sc = parseInt(btn.getAttribute('data-sc'), 10);
+        const send = (down) => {
+          if (window.Module && Module._HopmonVirtualKey) {
+            Module._HopmonVirtualKey(sc, down ? 1 : 0);
+          }
+        };
+        btn.addEventListener('pointerdown', (e) => { e.preventDefault(); btn.setPointerCapture(e.pointerId); send(true); });
+        btn.addEventListener('pointerup', (e) => { e.preventDefault(); send(false); });
+        btn.addEventListener('pointercancel', () => send(false));
+      });
+
+      window.Module = {
+        canvas: canvas,
+        setStatus: function (text) {
+          if (!text) {
+            fill.style.width = '100%';
+            overlay.classList.add('hidden');
+            canvas.focus();
+            return;
+          }
+          statusEl.textContent = text;
+          const m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+          if (m) {
+            const pct = Math.min(100, Math.round((parseFloat(m[2]) / parseFloat(m[4])) * 100));
+            fill.style.width = pct + '%';
+          }
+        },
+        monitorRunDependencies: function (left) {
+          if (left === 0) {
+            fill.style.width = '100%';
+            setTimeout(() => overlay.classList.add('hidden'), 150);
+          }
+        },
+        onRuntimeInitialized: function () {
+          overlay.classList.add('hidden');
+          canvas.focus();
+        }
+      };
+    })();
+  </script>
+  <script async src="hopmon.js"></script>
+</body>
+</html>
