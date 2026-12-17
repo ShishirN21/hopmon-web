@@ -1,5 +1,7 @@
 # Hopmon (Ver 2.0) — Browser Edition
 
+**Play free in your browser:** <https://shishirn21.github.io/hopmon-web/>
+
 Play **Hopmon**, the classic 3D arcade action game by **Saito Games (James Saito)**, directly in your web browser for free using WebAssembly + WebGL.
 
 ## Credits & Attribution
